@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raven Panel</title>
+    <style>
+      body {
+        text-align: center;
+        color: #ffffff;
+        padding-top: 10em;
+        font-family: 'Source Sans Pro', sans-serif;
+        background-color: transparent;
+        margin: 0;
+        overflow-x: hidden;
+      }
+
+      * { 
+        color: #9c08ff; 
+        text-decoration: none; 
+      }
+
+      h1.container4 {
+        height: 10em;
+        position: relative;
+      }
+
+      h1.container4 a {
+        font-size: 2em; /* Increase the font size here */
+        text-shadow:
+           3px 3px 0 #000,
+          -1px -1px 0 #000,  
+           1px -1px 0 #000,
+          -1px  1px 0 #000,
+           1px  1px 0 #000;
+        margin: 0;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        margin-right: -50%;
+        transform: translate(-50%, -50%);
+      }
+      
+      /* Raven image styling */
+      .raven-container {
+        position: relative;
+        margin-bottom: 2em;
+        text-align: center;
+      }
+      
+      .raven-image {
+        max-width: 300px;
+        height: auto;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+        animation: ravenFloat 3s ease-in-out infinite;
+      }
+      
+      @keyframes ravenFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      
+      @keyframes simpleFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Raven image container -->
+    <div class="raven-container">
+      <img src="raven.png" alt="Raven" class="raven-image">
+    </div>
+    
+    <h1 class="container4">
+      <a href="" class="typewrite" data-period="3200" data-type='[ "Hi, Im Raven", "I just wanted to let you know that something very special is going to happen", "Don’t be afraid, everything will be fine" ]'>
+        <span class="wrap"></span>
+      </a>
+    </h1>
+
+
+
+
+    <script>
+      // Snowfall effect
+      const snowflakeCount = 50;
+      const snowflakes = [];
+
+      // Create snowflakes
+      for (let i = 0; i < snowflakeCount; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.innerHTML = '❄';
+        snowflake.style.position = 'fixed';
+        snowflake.style.top = Math.random() * window.innerHeight + 'px';
+        snowflake.style.left = Math.random() * window.innerWidth + 'px';
+        snowflake.style.fontSize = (10 + Math.random() * 15) + 'px';
+        snowflake.style.pointerEvents = 'none';
+        snowflake.style.userSelect = 'none';
+        snowflake.style.zIndex = '1000';
+        snowflake.style.color = '#9c08ff';
+        snowflake.style.opacity = '0.7';
+        snowflake.style.textShadow = '0 0 5px rgba(156, 8, 255, 0.5)';
+        document.body.appendChild(snowflake);
+        
+        snowflakes.push({
+          el: snowflake,
+          x: parseFloat(snowflake.style.left),
+          y: parseFloat(snowflake.style.top),
+          speed: 0.5 + Math.random() * 1,
+          sway: Math.random() * 2 - 1,
+          swaySpeed: 0.01 + Math.random() * 0.02
+        });
+      }
+
+      function animateSnowfall() {
+        for (let i = 0; i < snowflakes.length; i++) {
+          const snow = snowflakes[i];
+          snow.y += snow.speed;
+          snow.x += snow.sway * Math.sin(Date.now() * snow.swaySpeed);
+          
+          if (snow.y > window.innerHeight + 20) {
+            snow.y = -20;
+            snow.x = Math.random() * window.innerWidth;
+          }
+          
+          if (snow.x > window.innerWidth + 20) snow.x = -20;
+          if (snow.x < -20) snow.x = window.innerWidth + 20;
+          
+          snow.el.style.top = snow.y + 'px';
+          snow.el.style.left = snow.x + 'px';
+        }
+        requestAnimationFrame(animateSnowfall);
+      }
+
+      // Start snowfall animation immediately
+      animateSnowfall();
+    </script>
+
+    <script>
+      var TxtType = function(el, toRotate, period) {
+            this.toRotate = toRotate;
+            this.el = el;
+            this.loopNum = 0;
+            this.period = parseInt(period, 10) || 2000;
+            this.txt = '';
+            this.tick();
+            this.isDeleting = false;
+        };
+
+        TxtType.prototype.tick = function() {
+            var i = this.loopNum % this.toRotate.length;
+            var fullTxt = this.toRotate[i];
+
+            if (this.isDeleting) {
+            this.txt = fullTxt.substring(0, this.txt.length - 1);
+            } else {
+            this.txt = fullTxt.substring(0, this.txt.length + 1);
+            }
+
+            this.el.innerHTML = '<span class="wrap">'+this.txt+'</span>';
+
+            var that = this;
+            var delta = 200 - 190;
+
+            if (this.isDeleting) { delta /= 2; }
+
+            if (!this.isDeleting && this.txt === fullTxt) {
+            delta = this.period;
+            this.isDeleting = true;
+            } else if (this.isDeleting && this.txt === '') {
+            this.isDeleting = false;
+            this.loopNum++;
+            delta = 500;
+            }
+
+            setTimeout(function() {
+            that.tick();
+            }, delta);
+        };
+
+        window.onload = function() {
+            var elements = document.getElementsByClassName('typewrite');
+            for (var i=0; i<elements.length; i++) {
+                var toRotate = elements[i].getAttribute('data-type');
+                var period = elements[i].getAttribute('data-period');
+                if (toRotate) {
+                  new TxtType(elements[i], JSON.parse(toRotate), period);
+                }
+            }
+            // INJECT CSS
+            var css = document.createElement("style");
+            css.type = "text/css";
+            css.innerHTML = ".typewrite > .wrap { border-right: 0.08em solid #fff}";
+            document.body.appendChild(css);
+        };
+
+        // Modify typewriter functionality to show messages only once and then stop
+        var originalTick = TxtType.prototype.tick;
+        TxtType.prototype.tick = function() {
+            // Call the original tick logic without recursion after last message
+            var i = this.loopNum % this.toRotate.length;
+            var fullTxt = this.toRotate[i];
+
+            if (this.isDeleting) {
+                this.txt = fullTxt.substring(0, this.txt.length - 1);
+            } else {
+                this.txt = fullTxt.substring(0, this.txt.length + 1);
+            }
+
+            this.el.innerHTML = '<span class="wrap">'+this.txt+'</span>';
+
+            var that = this;
+            var delta = 200 - 190;
+
+            if (this.isDeleting) { delta /= 2; }
+
+            if (!this.isDeleting && this.txt === fullTxt) {
+                delta = this.period;
+                this.isDeleting = true;
+                
+                // Check if this is the last message in the sequence
+                if (i === this.toRotate.length - 1) {
+                    // This is the last message, clear it after a delay and stop the animation
+                    setTimeout(function() {
+                        // Completely hide the text container
+                        const textContainer = document.querySelector('.container4');
+                        if (textContainer) {
+                            textContainer.style.display = 'none';
+                        }
+                        
+                        // Ensure all animations continue after text disappears
+                        ensureAnimationsContinue();
+                    }, this.period);
+                    return; // Exit without continuing the animation
+                }
+            } else if (this.isDeleting && this.txt === '') {
+                this.isDeleting = false;
+                this.loopNum++;
+                delta = 500;
+                
+                // Stop if we've shown all messages once
+                if (this.loopNum >= this.toRotate.length) {
+                    return; // Exit without continuing the animation
+                }
+            }
+
+            setTimeout(function() {
+                that.tick();
+            }, delta);
+        };
+
+        // Ensure elements continue their animations after text disappears
+        function ensureAnimationsContinue() {
+            const ravenImg = document.querySelector('.raven-image');
+            if (ravenImg) {
+                // Make sure the floating animation continues
+                ravenImg.style.animation = 'ravenFloat 3s ease-in-out infinite';
+            }
+            // Snow animation runs continuously anyway, no need to restart it
+        }
+    </script>
+</body>
+</html>
